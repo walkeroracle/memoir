@@ -8,3 +8,6 @@ A simple note-taking application.
 npm install
 npm start
 ```
+
+## License
+MIT

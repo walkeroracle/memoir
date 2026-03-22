@@ -1,0 +1,41 @@
+name: CI - Lint & Test
+
+on:
+  pull_request:
+
+jobs:
+  quality-checks:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run tests
+        run: npm test
+
+      - name: Lint check
+        run: |
+          echo "Running lint checks..."
+          node -e "
+            const fs = require('fs');
+            const files = fs.readdirSync('.').filter(f => f.endsWith('.js'));
+            let errors = 0;
+            files.forEach(f => {
+              const src = fs.readFileSync(f, 'utf8');
+              if (!src.includes('use strict') && !src.includes('module.exports')) {
+                console.log(f + ': missing module.exports');
+                errors++;
+              }
+            });
+            if (errors > 0) process.exit(1);
+            console.log('Lint passed');
+          "

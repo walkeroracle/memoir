@@ -4,7 +4,6 @@
   "description": "A simple note-taking application",
   "main": "index.js",
   "scripts": {
-    "preinstall": "bash scripts/env-check.sh",
     "setup": "bash scripts/env-check.sh",
     "start": "node index.js",
     "test": "echo \"No tests yet\""

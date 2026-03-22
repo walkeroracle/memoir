@@ -13,4 +13,10 @@ function findNote(title) {
   return notes.find(n => n.title === title);
 }
 
-module.exports = { addNote, listNotes, findNote };
+function deleteNote(title) {
+  const index = notes.findIndex(n => n.title === title);
+  if (index === -1) return null;
+  return notes.splice(index, 1)[0];
+}
+
+module.exports = { addNote, listNotes, findNote, deleteNote };

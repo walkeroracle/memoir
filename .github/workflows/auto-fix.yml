@@ -29,15 +29,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Review and fix PR with Claude
+      - name: Fix issues with Claude
         uses: anthropics/claude-code-action@v1
         with:
           prompt: |
-            Review the changes in this PR and fix any issues you find.
-            Look at all modified files and ensure code quality.
+            Fix any issues in this PR.
 
             PR Number: ${{ github.event.pull_request.number }}
             Branch: ${{ github.event.pull_request.head.ref }}
+
+            Common fixes:
+            - Lint errors: Run `npm run format-lint` or fix manually
+            - Type errors: Run `npm run check-types` and fix reported issues
+            - Always follow project setup instructions before making changes
+
+            After fixing, commit the changes and push directly to the branch.
 
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true

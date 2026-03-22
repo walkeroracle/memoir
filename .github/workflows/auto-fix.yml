@@ -1,0 +1,37 @@
+name: Auto Fix PR Issues
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+
+jobs:
+  auto-fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Review and fix PR with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          prompt: |
+            Review the changes in this PR and fix any issues you find.
+            Look at all modified files and ensure code quality.
+
+            PR Number: ${{ github.event.pull_request.number }}
+            Branch: ${{ github.event.pull_request.head.ref }}
+
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --max-turns 10
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(*)"
